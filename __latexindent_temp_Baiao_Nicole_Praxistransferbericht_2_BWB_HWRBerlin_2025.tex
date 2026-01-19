@@ -1,0 +1,695 @@
+% NICOLE CAMILLE BAIÃO - PRAXISTRANSFERBERICHT II
+
+% === DOKUMENTKLASSE ===
+\documentclass[
+    12pt, 
+    a4paper,
+    ]{scrartcl} % KOMA-Script-Artikelklasse mit deutscher Typografie
+
+% === SPRACHE & ZEICHENSATZ ===
+\usepackage[ngerman]{babel} % Deutsche Sprache und Silbentrennung
+\usepackage{csquotes} % Typografisch korrekte Anführungszeichen
+
+% === SEITENLAYOUT & FORMATIERUNG ===
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{fancyhdr}
+\usepackage{float} % Exakte Platzierung von Gleitobjekten (z. B. Bilder)
+\usepackage{caption} % Bild-/Tabellenbeschriftungen anpassen
+\usepackage{adjustbox} % Elemente (z. B. Tabellen) skalieren oder ausrichten
+\usepackage{makecell} % Mehrzeilige Zellen in Tabellen (Tabellen in Tabellen)
+\usepackage{ragged2e}
+\justifying 
+% === SCHRIFTARTEN ===
+\usepackage{iftex} % Prüft, ob XeTeX oder LuaTeX verwendet wird
+\usepackage{fontspec} % Benutzerdefinierte Schriftarten (nur mit XeLaTeX/LuaLaTeX)
+\usepackage{titlesec}
+% Aktuelle Größen beibehalten:
+\titleformat{\section}{\normalfont\fontsize{14}{5}\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{13}{5}\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{5}\bfseries}{\thesubsubsection}{1em}{} 
+
+% ABSTÄNDE ANPASSEN — Das ist der Schlüssel:
+\titlespacing*{\section}{0pt}{1.1\baselineskip}{0.1\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.0\baselineskip}{0.1\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{0.9\baselineskip}{0.1\baselineskip}
+ % Hauptschriftart
+\setmainfont{Times New Roman} % Setzt Times New Roman als Hauptschrift
+
+% === GRAFIKEN & ABBILDUNGEN ===
+\usepackage{graphicx} % Bilder einfügen
+\usepackage{xcolor} % Farben verwenden (z. B. in Code oder Text)
+\usepackage{longtable}
+\usepackage{tablefootnote}
+% === QUELLEN & VERWEISE ===
+\usepackage{cite} % Quellenangaben
+\usepackage[
+    colorlinks,       % Links ohne Umrandungen in gewählter Farbe
+    linkcolor=black,  % Farbe interner Verweise
+    filecolor=black,  % Farbe externer Verweise
+    citecolor=black,  % Farbe von Zitaten
+    urlcolor=black,    % Farbe von Links
+    breaklinks
+]{hyperref} % Verlinkungen
+\usepackage{cleveref} % Querverweise der Querverweise
+\newcommand{\etalchar}[1]{#1}
+
+% === TABELLEN ===
+\usepackage{longtable} % Tabellen über mehrere Seiten
+% makecell wurde oben bereits geladen
+
+% === CODE-DARSTELLUNG ===
+\usepackage{listings} % Quellcode einfügen und formatieren
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% === ÜBERSCHRIFTEN-FORMATIERUNG ===
+\setkomafont{sectioning}{\rmfamily\bfseries} % Überschriften fett und serifenlos
+
+% === VERLINKUNGEN & REFERENZEN ===
+\hypersetup{breaklinks=true} % Erlaubt Zeilenumbruch bei langen Links (wichtig für URLs oder Literaturverweise)
+\newcommand{\anhang}[1]{\hyperref[#1]{\nameref{#1}}} % Eigener Befehl für Anhang-Verweise mit automatisch lesbarem Namen (anstatt z. B. nur "Abschnitt 5.1")
+
+% === SEITENLAYOUT & RÄNDER ===
+\geometry{
+    verbose,
+    tmargin=3cm,  % Oberer Rand
+    bmargin=2cm,  % Unterer Rand
+    lmargin=2.1cm,  % Linker Rand
+    rmargin=3cm   % Rechter Rand
+}
+
+% === TYPOGRAFISCHE FEINHEITEN ===
+\displaywidowpenalty = 5000
+\widowpenalty=5000
+\clubpenalty=5000
+% === FUßNOTEN UND VERWEISE ===
+\newcommand{\footfigref}[1]{\footnote{Abb. \ref{#1} auf Seite \pageref{#1}}} % Eigener Fußnotenbefehl für Bildverweise mit Seitenzahl
+
+% === ABSTÄNDE & ABSATZFORMATIERUNG ===
+\setlength{\footskip}{10mm} % Abstand zwischen Text und Fußzeile
+\setlength{\abovecaptionskip}{4pt}  % Abstand oberhalb von Bild-/Tabellenunterschriften
+\setlength{\belowcaptionskip}{0pt}  % Abstand unterhalb von Bild-/Tabellenunterschriften
+\setlength{\intextsep}{1pc}         % Abstand bei Gleitobjekten (z. B. Bilder im Textfluss)
+\setlength{\parindent}{0pt} % Kein Einzug am Absatzanfang
+\setlength{\parskip}{0.75\baselineskip} % Einheitlicher Abstand zwischen Absätzen
+\setstretch{1.5} % 1½-zeiliger Zeilenabstand
+% === BILD- UND TABELLENUNTERSCHRIFTEN VERKLEINERN ===
+\addtokomafont{caption}{\small} % Macht Bild-/Tabellenunterschriften kleiner
+
+% === INHALTSVERZEICHNIS & LISTEN ===
+\KOMAoptions{listof=entryprefix, toc=indent} % Inhaltsverzeichnis: eingerückt und mit Präfix bei Abbildungs-/Tabellenlisten
+
+% === CODEDARSTELLUNG (SQL) ===
+\lstdefinelanguage{SQL}{
+    keywords={SELECT, FROM, WHERE, INSERT, INTO, VALUES, UPDATE, SET, DELETE, JOIN, LEFT, RIGHT, INNER, ORDER, BY, GROUP, ASC, DESC, CREATE, TABLE, PRIMARY, KEY, FOREIGN, ALTER, DROP, DATABASE, BEGIN, TRANSACTION, IF, EXISTS, COMMIT, AND},
+    keywordstyle=\color{blue},           % Keywords blau
+    comment=[l]{--},                     % Kommentare mit --
+    morecomment=[s]{/*}{*/},             % Blockkommentare
+    commentstyle=\color{gray},          % Kommentare grau
+    stringstyle=\color{red},            % Strings rot
+}
+
+\lstset{
+    basicstyle=\ttfamily\linespread{0.85}\selectfont,   % Standard-Monospace-Schrift für Listings
+    keywordstyle=\bfseries\color{blue},  % Beispiel-Stil für Keywords
+    commentstyle=\itshape\color{gray},   % Stil für Kommentare
+    stringstyle=\color{red},            % Stil für Strings
+    columns=flexible,       % Flexibler Zeilenumbruch
+    language=SQL,
+    breaklines=true
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% === BEGINN DOKUMENT ===
+\begin{document}
+% === LITERATUR EINBINDEN (unsichtbar zitieren, damit sie im Literaturverzeichnis auftaucht) ===
+
+% --- Seitenzahlen-Formatierung 1/3: Römische Zahlen ---
+\pagenumbering{Roman}  % Nutzt römische Zahlen (I, II, III, …)
+\pagestyle{fancy}      % Aktiviert fancyhdr für benutzerdefinierte Kopf-/Fußzeilen
+\fancyhf{}             % Setzt alle Kopf- und Fußzeilen zurück
+\fancyhead[R]{\thepage}  % Seitenzahl oben rechts anzeigen
+\renewcommand{\headrulewidth}{0pt} % Keine Linie in der Kopfzeile
+\renewcommand{\footrulewidth}{0pt} % Keine Linie in der Fußzeile
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% === BEGINN TITELSEITE ===
+\begin{titlepage}
+\centering % Zentriert den gesamten Inhalt der Titelseite
+   
+% --- Logos einfügen (links und rechts) ---
+\includegraphics[scale=0.15]{BILDER-PTB2/Berliner-wasserbetriebe.svg.png}\hfill % \hfill sorgt dafür, dass die beiden Logos links und rechts stehen
+\includegraphics[scale=0.25]{BILDER-PTB2/Hochschule_für_Wirtschaft_und_Recht_Berlin_logo.jpg} \\[0.7cm] % \\[1.8cm] fügt einen vertikalen Abstand von 1.8 cm nach den Bildern ein
+
+% --- Titel (fette und große Schrift) ---
+\Large{\textbf{Handlungsempfehlungen für die Skalierung der Prozesse zur Einführung von Software-Produkten - am Beispiel der erweiterten Nutzung der Adobe Creative Cloud}} \\[0.3cm]
+    \doublespacing % Verdoppelt den Zeilenabstand
+
+% --- Untertitel ---
+{\Large Praxistransferbericht II} \\
+\singlespacing % Setzt den Zeilenabstand wieder auf normalen Wert
+
+% --- Neuer Text mit Abstand --
+\vspace{0.1cm} % Abstand zum Unterschift
+\large % Setzt die Schriftgröße auf Standard
+vorgelegt am 29.09.2025 an der\\ [0.2cm]
+Hochschule für Wirtschaft und Recht Berlin\\ [0.2cm]
+Fachbereich Duales Studium\\ [0.2cm]
+\vspace{0.6cm} % Abstand zur Tabelle
+
+% --- Tabelle mit persönlichen Angaben ---
+\begin{tabular}{l l}  
+    \textbf{\normalsize{von:}} & \normalsize{Nicole Camille Baião}  \\[0.2cm]
+    \textbf{\normalsize{Bereich:}} & \normalsize{Wirtschaft} \\[0.2cm]
+    \textbf{\normalsize{Fachrichtung:}} & \normalsize{Wirtschaftsinformatik} \\[0.2cm]
+    \textbf{\normalsize{Studienjahrgang:}} & \normalsize{2024} \\[0.2cm]
+    \textbf{\normalsize{Studienhalbjahr:}} & \normalsize{2. Semester} \\[0.2cm]
+    \textbf{\normalsize{Ausbildungsbetrieb:}} & \normalsize{Berliner Wasserbetriebe}  \\[0.2cm]
+    \textbf{\normalsize{Betreuender Prüfer:}} & \normalsize{Philip Dreßel} \\[0.2cm]
+    \textbf{\normalsize{Betreuer im Betrieb:}} & \normalsize{Fenja Helbig} \\[1.25cm]
+\end{tabular} 
+
+% --- Bereich für Unterschriften ---
+\raggedright % Setzt den folgenden Text linksbündig
+\textbf{\normalsize{Vom Ausbildungsleiter:in zur Kenntnis genommen:}} \\[0.5cm]
+
+% --- Tabelle mit Unterschriften ---
+\begin{tabular}{p{8cm} p{8cm}}
+  \normalsize{Berlin, den 26. September 2025} &
+  \normalsize{Berlin, den 26. September 2025} \\[0.4cm]
+
+  % Bild nach unten schieben, ohne die Zeilenhöhe zu vergrößern
+  \smash{\raisebox{-0.5cm}[0pt][0pt]{%
+    \includegraphics[width=5.7cm]{BILDER-PTB2/unterschrift_nicole.png}}}
+  &
+  \smash{\raisebox{-0.9cm}[0pt][0pt]{%
+    \includegraphics[width=4cm]{BILDER-PTB2/F.Helbig.png}}}
+  \\
+
+  % Linie
+  \rule{5.5cm}{0.4pt} & \rule{5.5cm}{0.4pt} \\[0.1cm]
+  \normalsize{(Unterschrift der Studentin)} &
+  \normalsize{(Unterschrift der Ausbildungsleiterin)}
+\end{tabular}
+% === ENDE TITELSEITE ===
+\end{titlepage}
+
+% === Inhaltsverzeichnis === 
+\setcounter{page}{1} % Setzt die Seitennummer auf 1 für neue Zählung (Neustart der Zählung)
+\newpage
+\section*{Inhaltsverzeichnis}  
+\renewcommand{\contentsname}{}
+\vspace{-1.3cm}  % Anpassung des vertikalen Abstands
+\tableofcontents % Inhaltsverzeichnis erstellen
+
+% === Abküzungsverzeichnis === 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Abkürzungsverzeichnis}
+\section*{Abkürzungsverzeichnis}
+\vspace{0.6cm}
+\begin{tabular}{p{4cm} p{11.35cm}}   
+    \textbf{\normalsize BWB} & \normalsize Berliner Wasserbetriebe \\[0.5cm]
+    \hline
+    \textbf{\normalsize IT} & \normalsize Informationstechnologie \\[0.5cm]
+    \hline
+    \textbf{\normalsize ITIL} & \normalsize IT Infrastructure Library \\[0.5cm]
+    \hline
+    \textbf{\normalsize ITSM} & \normalsize IT Service Management \\[0.5cm]
+    \hline
+    \textbf{\normalsize KI} & \normalsize Künstliche Intelligenz \\[0.5cm] 
+    \hline
+    \textbf{\normalsize UK} & \normalsize Unternehmenskommunikation \\[0.5cm] 
+\end{tabular}
+
+% --- Seitenzahlen-Formatierung 2/3: Wechsel auf normale (arabische) Zahlen ---
+\newpage
+\pagenumbering{arabic} % Normale Zahlen ab "Einleitung"
+\setcounter{page}{1}
+% === Einleitung ===
+\section{Einleitung}
+
+Die Berliner Wasserbetriebe (BWB) sind das größte Wasserver- und Abwasserentsorgungsunternehmen Deutschlands und zugleich einer der größten Arbeitgeber in Berlin. Das Unternehmen beschäftigt aktuell 4.836 Mitarbeitende.\footnote{Vgl. \cite{S_BWB}.} In einem derart komplexen Umfeld mit zahlreichen Fachabteilungen und hohen regulatorischen Anforderungen übernimmt die IT-Abteilung eine zentrale Rolle.
+
+Innerhalb der IT ist das Team Anforderungsmanagement für die internen Kunden der BWB zuständig. Sie beraten die Fachbereiche, nimmt deren Bedarfe auf, bewerten sie und entwickeln in Abstimmung mit den zentralen IT-Einheiten passende Lösungen. Dies kann sowohl die Einführung neuer Anwendungen als auch die Anpassung oder Erweiterung bestehender Systeme umfassen. Anforderungen können dabei etwa Funktionen sein, die eine erfolgreiche Nutzung ermöglichen, oder Aspekte, die Abteilungen bei der Erreichung ihrer Geschäftsziele unterstützen.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 1.}}
+
+Seit der Einführung von Cloud-Technologien und Künstlicher Intelligenz gewinnen beide kontinuierlich an Bedeutung. Am Beispiel der Adobe Creative Cloud zeigt sich, dass moderne KI-Funktionalitäten\footnote{Vgl. \cite{S_AdobeAI}.} erhebliche Chancen für Effizienzsteigerungen bieten, zugleich aber Risiken für den IT-Betrieb und die Sicherheit des Unternehmens mit sich bringen.\footnote{Vgl. \cite{S_Ambient}.} Besonders relevant ist die Frage, wie bestehende Softwareprodukte um neue KI-Funktionen erweitert und innerhalb bestehender Verträge skaliert werden können, ohne dass dafür eine vollständige Neubeschaffung notwendig ist.
+
+Das Ziel dieser Arbeit ist es daher, anhand des Falls der erweiterten Nutzung der Adobe Cloud aufzuzeigen, wie Anforderungen systematisch analysiert und bewertet werden können, um daraus Handlungsempfehlungen für künftige ähnliche Szenarien abzuleiten. Hierzu werden theoretische Konzepte aus der IT Infrastructure Library (ITIL), Change- und Anforderungsmanagement mit praktischen Erfahrungen im Anforderungsprozess verknüpft. Zur Ergänzung werden Interviews mit Mitarbeitenden der Berliner Wasserbetriebe herangezogen, die praxisnahe Einblicke und Erfahrungen liefern. Diese Ausarbeitung erfolgt in LaTeX.
+
+% === Theoretischer Rahmen ===
+\section{Theoretischer Rahmen}
+\subsection{Software-Einführung und -Erweiterung}
+In der Fachliteratur wird der Begriff Softwareeinführung unterschiedlich verstanden. Manche Autoren sehen darunter vor allem die erstmalige Implementierung einer Anwendung mit Installation, Inbetriebnahme und Akzeptanz durch die Mitarbeitenden.\footnote{Vgl. \cite{papershift2022}, Abschnitt: Softwareeinführung in Unternehmen.} Andere betrachten die Einführung umfassender, nämlich als kontinuierlichen Prozess, der auch Anpassungen und Erweiterungen neuer Softwarelösungen einschließt.\footnote{Vgl. \cite{pureconsultant2023}, Abschnitt: Was ist Softwareeinführung?.} 
+
+Für die Berliner Wasserbetriebe spielen beide Sichtweisen eine Rolle: Einerseits werden regelmäßig neue Anwendungen eingeführt, andererseits müssen auch bestehende Systeme immer wieder erweitert oder angepasst werden. Solche großen Anpassungen werden daher wie eine erneute Einführung behandelt.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 1.}}
+Der Einführungsprozess folgt meist einem klaren Ablauf in fünf Phasen:  
+\begin{enumerate}
+    \item \textbf{Projektvorbereitung} – Festlegung von Zielen, Nutzen und Projektteam,
+    \item \textbf{Planung} – Konzepte, Prozesse, Ressourcen, Risiken,
+    \item \textbf{Auswahl} – Evaluierung und Pilotierung,
+    \item \textbf{Installation \& Rollout} – Migration, Tests, Übergabe,
+    \item \textbf{Überwachung \& Analyse} – Betrieb, Support, Optimierung.\footnote{Vgl. \cite{papershift2022}, Abschnitt: Die 5 Phasen der Softwareeinführung.}
+\end{enumerate}
+Bei einer Software-Erweiterung, die im Mittelpunkt dieser Arbeit steht, sind hingegen nur einzelne Phasen in vollem Umfang relevant. Welche dies konkret sind, wird im weiteren Verlauf noch verdeutlicht.
+\subsection{Cloud und Künstliche Intelligenz im Unternehmen}
+
+Die zunehmende Nutzung von Cloud-Software hat die Einführung und Erweiterung von Anwendungen grundlegend verändert. Cloud-Lösungen sind flexibel skalierbar und ortsunabhängig verfügbar,\footnote{Vgl. \cite{BSI_2024} S. 7.} stellen Unternehmen aber vor Herausforderungen wie Datensicherheit, rechtliche Vorgaben und mögliche Abhängigkeiten vom Anbieter.\footnote{Vgl. \cite{BSI_2024} S. 8.} 
+Viele Cloud-Produkte enthalten zudem KI-Funktionen, die Chancen wie Automatisierung, kreative Unterstützung und bessere Entscheidungsqualität eröffnen.\footnote{Vgl. \cite{S_BSI_KI}, S.~9.} Gleichzeitig bestehen Risiken, etwa durch die Verarbeitung sensibler Daten in externen Rechenzentren und erhöhte Anforderungen an Datenschutz und IT-Sicherheit.\footnote{Vgl. \cite{S_ENISA_AI}, S.~26--27.} 
+Unternehmen müssen diese Aspekte sorgfältig abwägen und geeignete Governance-Strukturen entwickeln. Wie die BWB dabei konkret vorgehen, wird im Praxisteil dargestellt.
+\subsection{ITIL-Best Practices}
+
+Die ITIL ist ein zentraler Bestandteil für das Verständnis von Software-Erweiterungen im IT-Service-Management. Um seine Rolle nachvollziehen zu können, ist es notwendig, zunächst einige grundlegende Begriffe zu klären. Ein IT-Service ist eine immaterielle Dienstleistung der Informationstechnologie, die unter anderem Beratung, Planung sowie die Bereitstellung von Hardware- und Softwareleistungen umfasst. ITIL definiert ihn als „ein oder mehrere IT-Systeme, die einen Geschäftsprozess ermöglichen oder unterstützen und vom Kunden als zusammenhängendes Ganzes wahrgenommen werden“.\footnote{Vgl. \cite{S_ITIL}, S.~5--6.} 
+
+Die Qualität des Service spielt dabei eine zentrale Rolle und wird durch kontinuierliche Steuerung und Verbesserung gesichert. Aufbauend darauf versteht man unter IT-Service-Management (ITSM) ein prozessorientiertes Modell, das die Gesamtheit der Methoden und Prozesse zur Lieferung, Unterstützung und Steuerung von IT-Services umfasst. Ziel ist es, die IT-Infrastruktur und Anwendungen so auszurichten, dass sie die Geschäftsziele bestmöglich einhalten.\footnote{Vgl. \cite{S_ITIL}, S.~8, S.~139.} Als Rahmenwerk dient hier die ITIL, die in den 80er-Jahren im Auftrag der britischen Regierung entwickelt wurde. Sie beruht auf dem sogenannten Best-Practice-Ansatz, also einer Vereinheitlichung der Analyseergebnisse britischer Behörden, die ihre gesammelten Erfahrungen in einer Büchersammlung dokumentierten. ITIL legt damit fest, was und wann etwas im IT-Service-Management zu tun ist, ohne jedoch das Wie vorzuschreiben.\footnote{Vgl. \cite{S_ITIL}, S.~11--12 und S.123.}
+
+\subsection{Rolle des Requirements Engineering}
+
+Das Requirements Engineering ist ein systematischer und disziplinierter Prozess, mit dem Anforderungen an ein System erfasst, spezifiziert und über den gesamten Lebenszyklus hinweg verwaltet werden.\footnote{Vgl. \cite{S_PohlRupp}, S.~4.} Eine Anforderung wird definiert als Bedingung oder Fähigkeit, die von einem Benutzer oder System benötigt wird, um ein Ziel zu erreichen oder ein Problem zu lösen. Sie kann auch aus Normen, Verträgen oder Spezifikationen hervorgehen oder als dokumentierte Repräsentation beschrieben sein.\footnote{Vgl. \cite{S_PohlRupp}, S.~3.}
+
+Im Mittelpunkt des Requirements Engineering steht der Begriff des Stakeholders. Als Stakeholder gelten alle Personen oder Organisationen, die in irgendeiner Weise Einfluss auf die Anforderungen eines Systems haben. Dazu zählen etwa spätere Nutzer, Administratoren, das Management oder auch externe Institutionen. Wichtig ist: Anforderungen entstehen nicht isoliert, sondern immer im Kontext der Interessen und Bedürfnisse dieser Stakeholder.\footnote{Vgl. \cite{S_PohlRupp}, S.~3--4.}
+Das Ziel des Requirements Engineering ist es, die Anforderungen der Stakeholder möglichst vollständig und in hoher Qualität zu erfassen, zu dokumentieren und über den gesamten Projektverlauf hinweg zu berücksichtigen, um Risiken zu minimieren und die Kundenzufriedenheit sicherzustellen.\footnote{Vgl. \cite{S_PohlRupp}, S.11.}
+Um dieses Ziel zu erreichen, umfasst das Requirements Engineering vier zentrale Tätigkeiten:
+\begin{itemize}
+    \item \textbf{Ermitteln:} Identifizieren und Präzisieren der Anforderungen durch geeignete Techniken wie Interviews oder Beobachtungen.
+    \item \textbf{Dokumentieren:} Systematisches Festhalten der Anforderungen, etwa in natürlicher Sprache oder mithilfe von Modellen.
+    \item \textbf{Prüfen und Abstimmen:} Abgleichen der Anforderungen mit den Stakeholdern, um Konsistenz, Vollständigkeit und Verständlichkeit sicherzustellen.
+    \item \textbf{Verwalten:} Organisation der Anforderungen über den gesamten Projektverlauf, inklusive Nachverfolgung von Änderungen.\footnote{Vgl. \cite{S_PohlRupp}, S.~4--5.}
+\end{itemize}
+Das Anforderungsmanagement ist ein Teilbereich des Requirements Engineering und umfasst die strukturierte Erhebung, Dokumentation sowie die kontinuierliche Verwaltung von Anforderungen während des gesamten Projekt- und Produktlebenszyklus. Während Requirements Engineering den methodischen Rahmen und die grundlegenden Prozesse bereitstellt, konzentriert sich das Anforderungsmanagement speziell darauf, die Anforderungen fortlaufend im Blick zu behalten und Änderungen transparent nachzuverfolgen. Da Anforderungen keine statischen Elemente sind, sondern sich durch neue Kundenbedürfnisse, technische Entwicklungen oder organisatorische Rahmenbedingungen verändern können, sorgt das Anforderungsmanagement dafür, dass alle Anpassungen kontrolliert gesteuert und die Auswirkungen auf andere Projektteile nachvollziehbar bleiben.\footnote{Vgl. \cite{S_PMTools}, Abschnitt: Was ist Anforderungsmanagement?.}
+
+\subsection{IT Change Management im ITSM}
+
+IT Change Management ist ein Prozess innerhalb des IT Service Managements (ITSM), der sicherstellt, dass Änderungen an der IT-Infrastruktur kontrolliert, geplant und nachvollziehbar umgesetzt werden, um Risiken zu steuern und Service-Störungen möglichst gering zu halten.\footnote{Vgl. \cite{S_TOPdeskChangeManagement}, Abschnitt: What is IT Change Management?.} Als „Change“ gilt jede Modifikation, Ergänzung oder Entfernung, die einen direkten oder indirekten Einfluss auf IT-Services hat – etwa bei Hardware, Software oder Prozessen.\footnote{Vgl. \cite{S_TOPdeskChangeManagement}, Abschnitt: How do you define a change in IT?.} Da Veränderungen in der IT unvermeidbar sind, ermöglicht ein standardisierter Prozess eine effizientere Umsetzung, bessere Kommunikation mit Stakeholdern, höhere Transparenz und genauere Kostenschätzungen.\footnote{Vgl. \cite{S_TOPdeskChangeManagement}, Abschnitt: Why is IT Change Management important?.}
+
+Der Ablauf beginnt mit einem Request for Change (RFC), also einem formalen Antrag, der geprüft, kategorisiert und priorisiert wird. Anschließend werden Auswirkungen und Risiken analysiert, häufig unter Beteiligung des Change Advisory Board (CAB), bevor über Genehmigung oder Ablehnung entschieden wird. Nach Freigabe folgt die Planung mit Zeitfenster, Ressourcen und Verantwortlichkeiten, ehe die Änderung implementiert wird.\footnote{Vgl. \cite{S_TOPdeskChangeManagement}, Abschnitt: What does the IT Change Management process look like in practice?.} 
+Es werden drei Arten von Änderungen unterschieden: Standard Changes mit bekannten Abläufen und geringem Risiko, Normal Changes, die ein vollständiges Prüfverfahren durchlaufen müssen, und Emergency Changes, die sofort umgesetzt werden, etwa bei Sicherheitslücken. Wichtige Rollen sind der Change Requestor (Antragsteller), der Change Manager (Verantwortlicher für den Prozess) sowie das Change Advisory Board (CAB), das den Change Manager berät. Für Notfälle existiert zusätzlich ein Emergency Change Advisory Board (ECAB).\footnote{Vgl. \cite{S_TOPdeskChangeManagement}, Abschnitte: What kind of IT changes are there?, Roles and responsibilities IT Change Management.}
+Insgesamt stellt Change Management somit sicher, dass Veränderungen an der IT-Infrastruktur effizient, nachvollziehbar und risikoarm erfolgen, wodurch ungeplante Ausfälle reduziert und die Servicequalität verbessert werden.
+
+% === 3. Praxisteil ===
+\section{Prozessablauf in der Praxis}
+\subsection{Bedarfsaufnahme}
+Die Berliner Wasserbetriebe nutzen seit vielen Jahren Adobe Software-Produkte in manchen Abteilungen wie z.B in der Unternehmenskommunikation (UK), bisher in Form der lokal installierten Creative Suite. Da dieses Produkt von Adobe eingestellt wurde, erfolgte der notwendige Umstieg auf die Adobe Creative Cloud. Um die Arbeitsfähigkeit sofort zu sichern, wurden zunächst nur die bereits bekannten Werkzeuge freigeschaltet, die ohne KI-Funktionen ausgestattet sind.
+Parallel äußerte die UK den Wunsch nach einem erweiterten Zugriff auf zusätzliche Komponenten, insbesondere auf die in der Creative Cloud integrierten KI-gestützten Funktionen. Damit lag ein klarer Bedarf vor: Einerseits sollten bewährte Tools weiterhin genutzt werden können, andererseits bestand das Interesse an den neuen Möglichkeiten der Cloud-Lösung. Dieser Bedarf markierte den Ausgangspunkt für den Anforderungsmanagement-Prozess, in dem Chancen und Risiken der erweiterten Nutzung systematisch geprüft werden.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 2.}}
+
+\subsection{Abstimmungen}
+
+Gemäß der etablierten Prozesse bei den BWB müssen bei der Einführung oder Erweiterung von Software zunächst verschiedene Stakeholder einbezogen werden. Daher fand frühzeitig eine enge Abstimmung mit der IT-Sicherheit sowie dem Datenschutz statt, um den Bedarf nicht nur technisch, sondern auch organisatorisch und sicherheitsrelevant zu prüfen.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 3.}} Dieses Vorgehen entspricht den in ITIL beschriebenen Best Practices.
+In diesem Fall bestand die Besonderheit darin, dass die Umstellung auf die Adobe Creative Cloud aus Dringlichkeitsgründen bereits erfolgt war, bevor alle Prüfschritte abgeschlossen wurden. Da die Cloud jedoch aus zahlreichen einzelnen Software-Produkten besteht, von denen viele KI-Funktionen enthalten, musste nicht nur die Gesamtlösung, sondern auch jede einzelne Anwendung separat geprüft werden. Die Abstimmungen mit IT-Sicherheit, Datenschutz sowie weiteren Beteiligten (u. a. den internen IT-Betreuern und der Arbeitnehmervertretung) wurden deshalb im Nachgang intensiv nachgeholt, um die Freigabe der einzelnen Komponenten zu bewerten.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 3.}}
+
+Für den Umgang mit KI gibt es bei den BWB noch keine endgültig verabschiedete Richtlinie. Eine unternehmensweite KI-Policy befindet sich zwar in Arbeit, war aber zum Zeitpunkt des Falls noch nicht verfügbar. Folglich war anfangs unklar, worauf bei der Bewertung der Anfrage der Schwerpunkt zu legen ist: auf die generelle Cloud-Nutzung, auf die KI-Komponenten oder auf spezifische fachliche Anforderungen. Um ein gemeinsames Verständnis für das komplexe Thema zu schaffen, waren mehrere Abstimmungsrunden erforderlich. In vorbereitenden Gesprächen mit den Beteiligten wurde zunächst geklärt, welche Adobe-Tools im Einsatz sind, welche neuen KI-Funktionen zur Diskussion stehen und welche Risiken oder Vorgaben (etwa aus Datenschutzsicht) zu beachten sind.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 4.}}
+
+\subsection{Bewertung}
+
+Für die Analyse wurden ein Memo und eine Excel-Tabelle eingesetzt: Das Memo gab einen Überblick, die Tabelle listete alle Adobe-Programme mit und ohne KI-Funktionen auf und dokumentierte zentrale Kriterien wie:\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 5.}}
+\begin{itemize}
+    \item genutzte Anwendungen, deren Relevanz und Zweck,
+    \item Art der verarbeiteten Daten (öffentlich oder sensibel),
+    \item Vorhandensein von KI-Funktionen, etc.\footnote{Vgl. \hyperref[sec:Anhang1]{Anhang 1.}}
+\end{itemize}
+
+Die Bewertung entlang dieser Kriterien beleuchtete sowohl Risiken als auch Chancen der erweiterten Adobe-Nutzung.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 5.}} So wurde beispielsweise deutlich, dass bei KI-gestützten Funktionen besondere Vorsicht geboten ist: Sensible Unternehmensdaten (etwa detailreiche interne Grafiken oder Betriebspläne) dürfen nicht ungeschützt in eine Cloud-KI gegeben werden, da dies zu ungewollter Veröffentlichung oder Missbrauch führen könnte. Gleichzeitig ergab die Analyse deutliche Potenziale: Durch KI-Unterstützung ließen sich bestimmte kreative Aufgaben erheblich beschleunigen (z.\,B. automatische Entwürfe oder Bildoptimierungen), was Zeit und Aufwand in der Unternehmenskommunikation sparen könnte.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 6--7.}}
+
+Zur Bewertung der Adobe Creative Cloud wurde auch gemeinsam mit dem Sicherheitsmanagement ein Schutzbedarfs-Steckbrief erstellt.\footnote{Vgl. \hyperref[sec:Anhang4]{Anhang 4.}} Darin wurden die Cloud und Anwendungen mit KI-Funktionen beschrieben, Datenschutzaspekte geprüft und die Auswirkungen auf Vertraulichkeit, Verfügbarkeit und Integrität in Schutzklassen (hoch, mittel, gering) eingestuft, um die Risiken für das Unternehmen bestmöglich zu bewerten.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 2.}} Nach dem Schutzbedarfs-Steckbrief und der Excel-Analyse blieben noch offene Fragen und Kriterien zu bewerten, sodass weitere Gesprächstermine mit den Fachbereichen vereinbart wurden.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 6--7.}}
+Parallel zur Analyse wurden die Anforderungen der Unternehmenskommunikation konkretisiert und priorisiert.
+Im Rahmen der Bewertung wurden zentrale Anwendungen wie Adobe Acrobat als unverzichtbar eingestuft, während neue KI-Funktionen lediglich nachrangige Priorität erhielten. Die bisherigen Schritte lassen sich den typischen Phasen einer Softwareeinführung zuordnen: Die Bedarfsaufnahme diente der Projektvorbereitung, die Analyse mit Excel, Schutzbedarfsfeststellung und Memo der Planungsphase; Auswahl und Rollout stehen noch aus, erste Alternativen wurden jedoch bereits geprüft.
+\subsection{Vorläufiges Ergebnis}
+
+Eine endgültige Entscheidung steht noch aus. Für die Unternehmenskommunikation erscheint die Nutzung der KI-Funktionen vertretbar, während in Abteilungen wie Planung und Bau noch geprüft werden muss, ob sensible Daten betroffen sind.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 9 und 12.}} Aktuell werden zwei Szenarien diskutiert: eine Teilfreigabe für die Unternehmenskommunikation oder eine Gesamtfreigabe nach Abschluss aller Risikoprüfungen. Bis dahin bleiben die KI-Funktionen deaktiviert, da Sicherheit und Compliance Vorrang haben.\footnote{Vgl. \hyperref[sec:Anhang2]{Anhang 2, Frage 12--13.}}
+
+\section{Spezielle Empfehlungen für KI-Funktionen}
+
+\subsection{Datenschutz und Sicherheitsmaßnahmen}
+Ein Schwerpunkt liegt auf dem Datenschutz, insbesondere der konsequenten Einhaltung der Datenschutz-Grundverordnung (DSGVO). Dazu zählen die Einholung einer Einwilligung, die Zweckbindung der Datenverarbeitung sowie Transparenz gegenüber den Betroffenen.\footnote{Vgl. \cite{S_Fabarius2023}, S. 82–83.}  Nur wenn diese Prinzipien klar umgesetzt sind, können Organisationen Vertrauen aufbauen und rechtliche Risiken vermeiden. Bei den BWB stellen Sicherheitsmanagement und Datenschutz gemeinsam sicher, dass dies konsequent erfolgt.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 3.}}
+
+Technische Sicherheitsmaßnahmen sind entscheidend: Dazu gehören Verschlüsselung sensibler Daten, strenge Zugriffskontrollen, Netzwerkschutz durch Firewalls und Intrusion-Detection-Systeme sowie eine kontinuierliche Systemüberwachung zur frühzeitigen Erkennung von Bedrohungen.\footnote{Vgl. \cite{S_Fabarius2023}, S. 95.} Auch die physische Sicherheit ist wichtig: Rechenzentren und Server sollten nur mit streng kontrollierten Zugängen (z. B. biometrisch oder per Zugangskarte) erreichbar sein und rund um die Uhr überwacht werden.\footnote{Vgl. \cite{S_Fabarius2023}, S. 96.}
+Neben der Technik erfordern KI-Anwendungen auch administrative und organisatorische Schutzmaßnahmen. Dazu gehört, dass Mitarbeitende regelmäßig geschult und sensibilisiert werden, um das Bewusstsein für Datenschutz und IT-Sicherheit zu stärken.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 11.}} Die BWB haben ein Strategieprojekt gestartet, in dem IT, Datenschutz, Sicherheit und Strategie Leitlinien entwickeln, um KI-Funktionen in der Cloud mit klaren Prozessen, Verantwortlichkeiten und Schutzmaßnahmen einzusetzen.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 9.}}
+
+\subsection{Risikomanagement und Governance}
+
+Ein wirksames Risikomanagement für KI umfasst die systematische Identifikation potenzieller Risiken, deren Bewertung nach Eintrittswahrscheinlichkeit und Schadensausmaß erfolgt sowie die Entwicklung und Umsetzung geeigneter Gegenmaßnahmen. Zentrale Methoden sind die Risikoanalyse, Risikobewertung, Risikobewältigung, klare Risikokommunikation sowie die kontinuierliche Beobachtung und Verbesserung der Maßnahmen.\footnote{Vgl. \cite{S_Fabarius2023}, S. 149.} Das zentrale Element bildet eine kontinuierliche Risikoanalyse, in der Schutzbedarfsfeststellungen, Datenschutzfolgenabschätzungen und ergänzende KI-spezifische Rahmenwerke miteinander verknüpft werden.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 12.}} Diese Schritte werden in die bestehenden Unternehmensprozesse integriert und regelmäßig überprüft, um neue Risiken frühzeitig zu erkennen und wirksam zu steuern.\footnote{Vgl. \cite{S_Fabarius2023}, S. 149.}
+
+Um eine vertrauenswürdige Nutzung von KI sicherzustellen, werden die bestehenden Governance-Modelle und Freigabeprozesse auf ihre Tauglichkeit überprüft und bei Bedarf an die spezifischen Anforderungen von KI angepasst.\footnote{Vgl. \hyperref[sec:Anhang3]{Anhang 3, Frage 10.}} Um die technischen, organisatorischen und rechtlichen Herausforderungen beim Einsatz von KI zu bewältigen, helfen flexible und iterative Governance-Frameworks, die sich an neue Entwicklungen anpassen. Dazu gehören Sandbox-Umgebungen für sicheres Testen, iterative Frameworks, die sich mit der Technologie weiterentwickeln, sowie die aktive Beteiligung relevanter Stakeholder (z. B. Datenschutz, Betriebsrat).\footnote{Vgl. \cite{S_Cegos2025}, Abschnitt: Herausforderungen und Lösungsansätze.}
+
+\section{Fazit}
+Die Arbeit zeigt, wie die BWB bestehende Software am Beispiel der Adobe Creative Cloud, um neue KI-Funktionen erweitern und dabei Chancen und Risiken abwägt. Ausgangspunkt war der Bedarf der Unternehmenskommunikation, diese KI-Funktionen einzusetzen, während zugleich Datenschutz, Sicherheit und Compliance beachtet werden mussten. Für die Entscheidungsfindung wurden Methoden aus Requirements Engineering, ITIL und Change Management genutzt. Bedarfe und Risiken wurden systematisch in Memos und Tabellen dokumentiert, durch Schutzbedarfsfeststellungen bewertet und in enger Zusammenarbeit mit IT, Sicherheitsmanagement und Datenschutz priorisiert. Damit wurde deutlich, dass theoretische Modelle in der Praxis eine tragfähige Grundlage für strukturiertes Vorgehen bieten.
+
+Das vorläufige Ergebnis lautet, dass KI-Funktionen derzeit nur in der Unternehmenskommunikation eingesetzt werden können, während sensible Bereiche noch geprüft werden; bis dahin bleiben die Funktionen deaktiviert. Für die Zukunft sollten die BWB klare KI-spezifische Richtlinien, verbindliche KI-Policy, Governance-Strukturen und regelmäßige Schulungen etablieren. Ergänzend sind frühzeitige Risikoanalysen notwendig, um fundierte Entscheidungen zu treffen und neue KI-Funktionen sicher und effizient einzuführen.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Glossar}
+\section*{Glossar}
+\vspace{0.6cm}
+\begin{tabular}{p{4cm} p{11.35cm}}   
+    \hline
+    \textbf{\normalsize Adobe Creative Cloud} & \normalsize Ein cloudbasierter Abonnementdienst von Adobe, der verschiedene Programme für Design, Bildbearbeitung, Video, Web und Dokumentenmanagement umfasst. Nutzer greifen flexibel über das Internet auf die Anwendungen und Services zu. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Adobe Creative Suite} & \normalsize Ein Vorgängerprodukt der Creative Cloud, das aus lokal installierbaren Programmen für Grafik, Design und Medienbearbeitung bestand. Es wurde von Adobe eingestellt und durch die Creative Cloud ersetzt. \\[0.5cm]
+    \hline
+     \textbf{\normalsize Change Advisory Board (CAB)} & \normalsize Ein Gremium im IT-Change-Management, das den Change Manager bei der Bewertung, Priorisierung und Genehmigung von Änderungen unterstützt. Es setzt sich aus Vertretern relevanter Fachbereiche zusammen und stellt sicher, dass Änderungen kontrolliert und im Einklang mit den Unternehmenszielen erfolgen. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Cloud} & \normalsize Cloud Computing bedeutet, dass IT-Ressourcen wie Speicherplatz, Programme oder Rechenleistung nicht mehr auf dem eigenen Computer, sondern über das Internet von einem Anbieter bereitgestellt werden. Dadurch können Unternehmen und Privatpersonen flexibel, ortsunabhängig und meist nach Bedarf auf diese Dienste zugreifen, ohne eigene Infrastruktur betreiben zu müssen. \\[0.5cm]
+    \hline
+     \textbf{\normalsize Governance} & \normalsize Die Gesamtheit an Strukturen, Regeln und Prozessen, durch die festgelegt wird, wie Entscheidungen im Unternehmen getroffen, Verantwortlichkeiten verteilt und die Einhaltung von Vorgaben (z. B. rechtlich, ethisch, organisatorisch) sichergestellt werden. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Künstliche Intelligenz (KI)} & \normalsize Technologien, die Maschinen befähigen, Aufgaben zu erledigen, die menschliches Denken erfordern, z.\,B. Mustererkennung, Sprachverarbeitung oder Entscheidungsfindung. KI kann manuell programmierte Regeln oder lernende Algorithmen nutzen. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Portfolio-Management} & \normalsize Die systematische Planung, Steuerung und Überwachung aller Projekte, Programme und Anwendungen eines Unternehmens, um Ressourcen optimal einzusetzen und strategische Ziele zu unterstützen. \\[0.5cm]
+    \end{tabular}
+    \newpage
+    \begin{tabular}{p{4cm} p{11.35cm}} 
+    \hline
+    \textbf{\normalsize Risikomanagement} & \normalsize Der Prozess zur systematischen Identifikation, Bewertung und Steuerung von Risiken, um mögliche Schäden zu minimieren und Chancen gezielt nutzen zu können. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Sicherheitsmanagement} & \normalsize Alle organisatorischen und technischen Maßnahmen, die darauf abzielen, Informationen, Systeme und Prozesse vor Bedrohungen zu schützen und deren Verfügbarkeit, Vertraulichkeit und Integrität sicherzustellen. \\[0.5cm]
+    \hline
+    \textbf{\normalsize Vorhaben-Management} & \normalsize Die strukturierte Planung, Koordination und Kontrolle von internen Initiativen oder Projekten, mit dem Ziel, deren Umsetzung termingerecht, wirtschaftlich und qualitativ gesichert zu steuern. \\[0.5cm]
+    \end{tabular}
+
+% Fußnoten für Teil 1
+% \footnotetext[70]{Vgl. \cite{quelle_namen}.}
+% \footnotetext[71]{Vgl. \cite{name1212}, Abschnitt „XXXX“.}
+
+% === Literaturverzeichnis ===
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Literaturverzeichnis}
+\section*{Literaturverzeichnis}
+% === Verweis auf Literaturverzeichnis ===
+\renewcommand{\refname}{} % kein extra titel der quellen
+\vspace{-\baselineskip} % Den zusätzlichen Abstand entfernen
+\bibliographystyle{hwrbib}  % Wähle einen Stil (z.B. plain, alpha, unsrt, apalike, etc.)
+\bibliography{quellen-ptb2}    % Verweis auf quellen.bib (ohne .bib-Endung)
+
+% === Anhang ===
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Anhangsverzeichnis}
+\section*{Anhangsverzeichnis}
+\vspace{0.6cm}
+\begin{itemize}
+    \item \hyperref[sec:Anhang1]{Anhang 1: Excel-Tabelle (Adobe-Softwareübersicht)}, S. \pageref{sec:Anhang1}
+    \item \hyperref[sec:Anhang2]{Anhang 2: Interviewprotokoll (Pascale)}, S. \pageref{sec:Anhang2}
+    \item \hyperref[sec:Anhang3]{Anhang 3: Interviewprotokoll (Carla)}, S. \pageref{sec:Anhang3}
+    \item \hyperref[sec:Anhang4]{Anhang 4: Schutzbedarfs-Steckbrief (Adobe Creative Cloud und KI)}, S. \pageref{sec:Anhang4}
+\end{itemize}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\newpage
+
+% Anhang 1
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{Anhang 1: Excel-Tabelle (Adobe-Softwareübersicht)}
+\label{sec:Anhang1}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            {\Large\bfseries Anhang 1: Excel-Tabelle (Adobe-Softwareübersicht)}\\[1em]
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang1.neu.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang2.neu.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang3.neu.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang4.neu.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang5.neu.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill} 
+
+% Anhang 2
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{Anhang 2: Interviewprotokoll}
+\label{sec:Anhang2}
+
+{\Large\bfseries Anhang 2: Interviewprotokoll}\\[1em]
+\textbf{Interviewer:} Nicole Camille Baião \\
+\textbf{Befragter:} Pascale Siegel (IT-Portfolio-Managerin) \\
+\textbf{Datum:} 1. September 2025 \\
+\textbf{Ort:} Berliner Wasserbetriebe, Neue Jüdenstraße 2, 10179 Berlin 
+\subsection*{Einstieg ins Thema}
+
+\textbf{Frage 1:} Können Sie sich kurz vorstellen und dabei auch Ihre Rolle im Portfolio-Management sowie die Aufgaben Ihrer Abteilung beschreiben?
+
+Mein Name ist Pascale Siegel, ich bin IT-Portfolio-Managerin bei den Berliner Wasserbetrieben. Das bedeutet, dass ich das IT-Vorhabenportfolio betreue – vom Antrag eines IT-Vorhabens bis zur Übergabe an die Verantwortlichen des Vorhabens (vergleichbar mit Projektleitern), die die Umsetzung übernehmen. Meine Aufgabe ist es, auf übergeordneter Ebene bestimmte Prüf- und Entscheidungsprozesse zu steuern, Genehmigungen oder Ablehnungen in entsprechenden Gremien herbeizuführen, alles zu dokumentieren und den Überblick über alle IT-Projekte zu behalten. Bei Bedarf bereite ich außerdem Auswertungen für wichtige Stakeholder auf.  
+
+Ich gehöre zur Abteilung Kundenberatung und Anforderungsmanagement. Sie ist sozusagen die Schnittstelle zu unseren internen Kunden, berät die Fachbereiche, nimmt deren Bedarfe auf und prüft, was davon wie umgesetzt werden kann. In enger Abstimmung mit den zentralen IT- und Portfoliomanagement-Einheiten entstehen daraus dann konkrete Lösungen – sei es die Einführung neuer Anwendungen oder die Weiterentwicklung bestehender Systeme. Ziel ist immer, Anforderungen so zu gestalten, dass die Fachbereiche ihre Geschäftsziele optimal erreichen können. Dabei zeigt sich, dass nicht nur regelmäßig neue Anwendungen eingeführt werden, sondern auch bestehende Systeme fortlaufend angepasst oder erweitert werden müssen. Solche Anpassungen werden bei den BWB grundsätzlich wie eine erneute Einführung behandelt, um eine strukturierte und kontrollierte Umsetzung sicherzustellen.
+
+\textbf{Frage 2:} Wie kam die Anfrage zur verstärkten Nutzung von KI-gestützter Software (wie der Adobe Creative Cloud) bei Ihnen an, und was waren Ihre ersten Überlegungen dazu?  
+
+Die Anfrage entstand, weil die Unternehmenskommunikation seit Jahren Adobe Creative Suite nutzte, dieses Produkt aber nicht mehr verfügbar ist und durch die Adobe Creative Cloud abgelöst wurde. Um die Arbeitsfähigkeit des Fachbereichs aufrechtzuerhalten, stellten wir daher auf die Creative Cloud um – vorerst allerdings nur in dem Umfang der bisher genutzten Funktionen. Neue Komponenten, insbesondere solche mit KI-Funktionen, blieben zunächst deaktiviert, da deren Einführung einer umfassenden Prüfung bedarf. Unsere ersten Überlegungen gingen somit in zwei Richtungen: Einerseits wollten wir dem Bedarfsträger schnell eine Lösung bieten, andererseits mussten wir das neue Cloud-basierte, KI-gestützte Produkt vor einer vollständigen Freigabe gründlich prüfen. Generell werden bei uns alle neuen Produkte – vor allem Cloud-Dienste – vor der Einführung detailliert überprüft.  
+
+\subsection*{Erste Schritte und Abstimmungen}
+
+\textbf{Frage 3:} Welche Abstimmungen mit anderen Abteilungen wurden am Anfang durchgeführt, und mit wem haben Sie zuerst gesprochen?  
+
+Für neue Produkte gibt es bei uns vordefinierte Abstimmungsrunden. Üblicherweise müssen zunächst Bereiche wie IT-Sicherheit und Datenschutz einbezogen werden. In diesem Fall war die Situation speziell, da der Fachbereich das Vorgängerprodukt bereits einsetzte und wir aus betrieblichen Gründen schnell auf die Cloud umstellen mussten. Einige Abstimmungen haben wir daher im Nachgang durchgeführt. Nichtsdestotrotz wurden die üblichen Stellen einbezogen: Wir haben mit der IT-Sicherheit und dem Datenschutz gesprochen und den Fachbereich (den internen Kunden) darüber informiert, dass keine zusätzlichen Tools freigeschaltet werden, bevor alle Prüfungen abgeschlossen sind. Intern haben wir uns außerdem mit den zuständigen IT-Betreuern abgestimmt; je nach Umfang des Themas würde auch die Arbeitnehmervertretung frühzeitig eingebunden. Kurz gesagt, gibt es einen festen Kreis an Beteiligten, mit denen zu Beginn gesprochen werden muss.  
+
+Die Situation war dadurch gekennzeichnet, dass die Adobe Creative Cloud aus Zeitdruck bereits eingeführt wurde, obwohl die vollständigen Prüfungen noch nicht abgeschlossen waren. Da es sich bei der Cloud um ein Bündel zahlreicher Einzelprogramme handelt, die teilweise KI-Funktionen beinhalten, musste nicht nur die Gesamtlösung, sondern auch jede Applikation für sich genommen betrachtet werden. Um eine belastbare Freigabe sicherzustellen, erfolgten die Abstimmungen mit IT-Sicherheit, Datenschutz sowie weiteren Beteiligten – wie den internen IT-Verantwortlichen und der Arbeitnehmervertretung – im Nachgang in besonders intensiver Form.
+
+\textbf{Frage 4:} Gab es dabei von Anfang an besondere Bedenken oder bereits klare Vorgaben seitens bestimmter Stellen?  
+
+Grundsätzlich gibt es eine vorgegebene Vorgehensweise, klare Vorgaben, welche Stellen involviert werden müssen. Neu und unklar war in diesem Fall allerdings der Umgang mit der KI-Komponente. Das Thema KI ist noch Neuland, da eine unternehmensweite KI-Richtlinie und KI-Policy zu dem Zeitpunkt erst in Arbeit war. Zu Beginn war daher nicht eindeutig, worauf wir den Fokus legen sollten: auf die KI-Funktion selbst, auf das Tool als Ganzes oder auf die Tatsache, dass es sich um einen Cloud-Dienst handelt. Die Prüfung cloudbasierter Software gehört zwar bereits zum Standardprozedere, aber der Aspekt KI stellte eine neue Herausforderung dar.  
+
+\subsection*{Informationsbedarf}
+
+\textbf{Frage 5:} Welche Methoden zur Bewertung der Software haben Sie in Betracht gezogen und warum haben Sie sich für das Memo und die Excel-Tabelle als Instrumente entschieden?  
+
+Wir haben uns für ein ausführliches Memo und eine Excel-Übersicht entschieden, da sich das Thema als sehr komplex herausgestellt hat. Das Memo diente dazu, allen Beteiligten vorab einen verständlichen Überblick zu verschaffen. Es hilft insbesondere auch Kollegen ohne tiefes IT-Wissen, den Kern des Themas zu erfassen. Die Excel-Tabelle war ein neues Werkzeug, das wir entwickelt haben, um die Adobe Creative Cloud in ihre vielen Einzelkomponenten aufzuschlüsseln. Darin haben wir jede Komponente aufgelistet und vermerkt, ob sie bereits genutzt wird, ob sie KI-gestützt ist und – wenn ja – welche KI-Funktion dahintersteckt. Diese detaillierte Aufstellung war wichtig, um den gesamten Umfang des Produkts zu verstehen und eine fundierte Bewertung durchführen zu können. Im Nachhinein hat sich gezeigt, dass die Tabelle äußerst hilfreich war: Sie verschaffte allen Beteiligten einen klaren Überblick und half uns dabei, die Risiken und Chancen von KI-Lösungen in der Bewertung besser zu analysieren.  
+
+\textbf{Frage 6:} Welche Informationen waren notwendig, um die Anfrage zur Adobe Creative Cloud zu bewerten, und warum waren gerade diese Aspekte entscheidend?  
+
+Entscheidende Informationen betrafen vor allem den Anbieter und die Datenverarbeitung. Wir mussten wissen, wo der Anbieter sitzt bzw. wo die Daten liegen – bei einem europäischen Anbieter bleiben die Daten in Europa, was für uns als kritisches Infrastrukturunternehmen sehr wichtig ist. Außerdem war relevant, welche Art von Daten mit dem Tool verarbeitet würden, also ob es sich um interne, eventuell sensible Daten oder um unkritische/öffentliche Inhalte handelt. Diese Punkte beeinflussen die Risikobewertung maßgeblich: Wenn etwa ein Dienstleister außerhalb der EU agiert oder hochsensible interne Daten verarbeitet würden, wäre das für uns potenziell ein Ausschlusskriterium.  
+
+\subsection*{Bewertung der KI-Funktionen}
+
+\textbf{Frage 7:} Wie hat die KI-Integration in der Adobe Creative Cloud die Bewertung beeinflusst, und welche Risiken und Chancen wurden dabei diskutiert?  
+
+Die Integration von KI-Funktionen hat die Bewertung deutlich beeinflusst. Alle KI-gestützten Features wurden vorerst deaktiviert und dürfen erst genutzt werden, nachdem sämtliche Prüfschritte durchlaufen und eine Freigabe erteilt worden sind. Im Bewertungsprozess mussten wir zusätzlich klären, ob es sich bei den neuen Funktionen um selbstlernende KI handelt und welche Inhalte überhaupt in die Cloud hochgeladen werden dürfen, um dort von der KI verarbeitet zu werden. Als Risiko wurde vor allem diskutiert, dass sensible interne Informationen (z.\,B. detailreiche Bilder unserer Anlagen) keinesfalls ungeschützt in eine KI-Bearbeitung gelangen dürfen, weil solche Daten nicht öffentlich werden dürfen. Entsprechende Inhalte müssten also vor einem Upload für KI-Anwendungen unkenntlich gemacht werden. Auf der Chancen-Seite bieten die KI-Funktionen ein großes Potenzial zur Zeitersparnis: Kreativinhalte – etwa Bilder oder Texte – können deutlich schneller und in größerer Vielfalt erstellt werden, was der Unternehmenskommunikation in ihrer Arbeit zugute käme.  
+
+\textbf{Frage 8:} Wie verlief die Zusammenarbeit mit den beteiligten Abteilungen, und welche Schwierigkeiten traten in der Abstimmung auf?  
+
+Die bereichsübergreifende Zusammenarbeit war anspruchsvoll, weil das Thema so komplex ist. Es waren mindestens zwei Abstimmungsrunden mit den relevanten Abteilungen nötig (etwa mit IT-Sicherheit, Unternehmensstrategie/-entwicklung und Datenschutz). Zunächst musste in einem Vorbereitungsgespräch ein gemeinsames Grundverständnis geschaffen werden, bevor in größerer Runde überhaupt sachgerecht bewertet werden konnte. Im eigentlichen Bewertungstermin haben wir dann ebenfalls Zeit darauf verwendet, sicherzustellen, dass alle Beteiligten das Ziel der Bewertung verstehen. 
+
+Die Excel-Übersicht erwies sich dabei als sehr hilfreich: Wir konnten gemeinsam in der Tabelle nachvollziehen, welche Komponenten der Adobe Cloud betrachtet werden und welche Funktionen (inklusive KI) damit jeweils verbunden sind. Da haben wir zusammen mit dem Sicherheitsmanagement-Abteilung einen Schutzbedarfs-Steckbrief für die Adobe Creative Cloud erstellt. Darin haben wir das komplette System mit den einzelnen Software-Paketen beschrieben und die Risiken für das Unternehmen bewertet. Wichtig war vor allem, dass wir auch die KI-Funktionen berücksichtigt und geschaut haben, welche Auswirkungen sie auf Vertraulichkeit, Verfügbarkeit und Integrität haben. So konnten wir den Schutzbedarf klar einordnen und wissen jetzt besser, wie wir mit der Cloud insgesamt umgehen müssen. Der Schutzbedarfs-Steckbrief und die Excel-Analyse beantworteten nicht alle Punkte, daher waren ergänzende Gespräche mit den Fachbereichen erforderlich. Die größte Hürde war letztlich, in kurzer Zeit alle Beteiligten auf denselben Wissensstand zu bringen, um eine fundierte Risikoabschätzung zu ermöglichen.  
+
+\textbf{Frage 9:} Zu welchem Ergebnis ist die Prüfung bisher gekommen? Gab es bereits greifbare Ergebnisse nach der Recherche und den Abstimmungsrunden?  
+
+Ein endgültiges Ergebnis liegt noch nicht vor. Die bisherigen Analysen und Abstimmungen haben aber gezeigt, dass wir die Freigabe der Adobe Creative Cloud sehr differenziert betrachten müssen. Technisch können die KI-basierten Funktionen entweder für alle aktuellen Nutzer freigeschaltet werden oder für niemanden – eine selektive Freigabe pro Fachbereich ist nicht möglich. Bisher darf die Unternehmenskommunikation die Cloud nur in eingeschränktem Umfang nutzen. Unsere Risikoanalyse deutet darauf hin, dass die Unternehmenskommunikation unter ihren vorhandenen Sicherheitsvorgaben wahrscheinlich auch die KI-Funktionen nutzen könnte, da sie größtenteils mit unkritischen, publikationsfähigen Inhalten arbeitet. Für andere Fachbereiche (wie z.\,B. Planung und Bau), die das Tool ebenfalls einsetzen, haben wir die Risiken hingegen noch nicht im Detail bewertet. Es ist also weiterhin unklar, ob die vollständige Nutzung der KI-Komponenten für alle Bereiche unbedenklich möglich wäre.  
+
+\subsection*{Strategische Einordnung}
+
+\textbf{Frage 10:} Welche Rolle spielt das Portfolio-Management bei der Einordnung von KI-gestützten Anwendungen wie Adobe Creative Cloud in die Gesamtstrategie der BWB?  
+
+Bei der strategischen Einordnung solcher KI-gestützten Anwendungen hat das Portfolio-Management selbst wenig Einfluss. Im Unternehmen wurde hierfür eine bereichsübergreifende Expertengruppe ins Leben gerufen, die eine KI-Policy ausarbeitet und das Thema umfassend beleuchtet. Diese Expertengruppe wird die Leitlinien für den Umgang mit KI erarbeiten und in die Unternehmensstrategie einfließen lassen. Das Portfolio-Management ist in diese strategische Arbeitsgruppe nicht direkt eingebunden und konzentriert sich eher auf die operative Ebene – also darauf, einzelne Vorhaben zu prüfen und umzusetzen, anstatt strategische KI-Grundsätze festzulegen.  
+
+\textbf{Frage 11:} Gibt es definierte Kriterien oder Standards, nach denen entschieden wird, ob eine Software eingeführt oder abgelehnt wird?  
+
+Ja, wir verfügen über einen klar definierten Prozess für solche Entscheidungen. Bevor eine Software eingeführt werden kann, muss der Bedarf vom anfordernden Fachbereich formell gestellt werden – in unserem Fall durch einen Antrag im IT-Serviceportal. Dieser Antrag (für neue oder zu ändernde Software, Hardware oder Dienstleistungen) wird nacheinander von verschiedenen Stellen geprüft, darunter z.\,B. das IT-Architekturmanagement, das Portfolio-Management, das Bestands- und das Change Management. Jede dieser Instanzen bewertet den Antrag aus ihrer Perspektive. Anschließend wird der Antrag in einem IT-Gremium vorgelegt, das gemeinsam entscheidet, ob die Einführung des Produkts grundsätzlich machbar und sinnvoll ist. Dabei wird beispielsweise betrachtet, ob bereits ein vergleichbares Produkt im Haus existiert oder ob bestimmte Risiken gegen die Einführung sprechen. Wenn das Gremium grünes Licht gibt und alle weiteren entscheidungsbefugten Stellen (bis hin zur IT-Leitung) zugestimmt haben, geht das Vorhaben in die Beschaffung. Als öffentliches Unternehmen unterliegen wir in der Beschaffung strengen Vorgaben (z.\,B. Ausschreibungspflichten), die ebenfalls eingehalten werden müssen, bevor eine Software letztlich zum Einsatz kommen kann.  
+
+\subsection*{Ausblick}
+
+\textbf{Frage 12:} Gibt es bereits eine finale Entscheidung in dieser Angelegenheit? Wenn nicht, welche möglichen Lösungen sehen Sie, und welche nächsten Schritte sind geplant?  
+
+Eine endgültige Entscheidung steht noch aus, und derzeit werden verschiedene Lösungsszenarien geprüft. Entweder führen wir für jeden betroffenen Fachbereich eine separate Risikobewertung durch und könnten bei durchweg positiven Ergebnissen die KI-Funktionen für alle freigeben oder wir erlauben die volle Nutzung nur der Unternehmenskommunikation und belassen die übrigen Fachbereiche bei der bisherigen eingeschränkten Nutzung. In letzterem Fall müsste man für die anderen Bereiche gegebenenfalls Alternativlösungen ohne KI-Funktionalität finden. Diese Optionen werden derzeit intern abgewogen. Die nächsten Schritte sind, die noch ausstehenden Prüfungen durchzuführen (insbesondere die Risikobetrachtung für weitere interessierte Fachbereiche) und die Ergebnisse mit der in Entwicklung befindlichen KI-Policy des Unternehmens abzugleichen. Erst auf dieser Grundlage wird eine finale Entscheidung getroffen.  
+
+\textbf{Frage 13:} Gibt es eine bevorzugte Vorgehensweise – etwa zunächst Alternativen prüfen, auf KI-Freigaben warten oder vorerst eine Software ohne KI nutzen?  
+
+Derzeit gibt es keine eindeutige Präferenz. Vorrangig sollen zunächst alle laufenden Prüfungen und Abstimmungen abgeschlossen werden – insbesondere die noch ausstehenden Risikobewertungen für andere Fachbereiche sowie die Fertigstellung der internen KI-Richtlinie. Auf dieser Basis wird dann entschieden, wie wir weiter vorgehen. Bis dahin gilt es, umsichtig zu bleiben: Wir halten an der eingeschränkten Nutzung fest, bis klare interne Vorgaben zur KI-Nutzung vorliegen. Parallel behalten wir mögliche alternative Lösungen im Blick, doch zunächst warten wir die Ergebnisse der laufenden Prüfungen ab.
+
+% Anhang 3
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{Anhang 3: Interviewprotokoll}
+\label{sec:Anhang3}
+
+{\Large\bfseries Anhang 3: Interviewprotokoll}\\[1em]
+\textbf{Interviewer:} Nicole Camille Baião \\
+\textbf{Befragte:} Carla Marcus-Schulz (Risikomanagerin) \\
+\textbf{Datum:} 10. September 2025 \\
+\textbf{Ort:} Berliner Wasserbetriebe, Neue Jüdenstraße 2, 10179 Berlin 
+
+\subsection*{Einstieg in das Thema}
+
+\textbf{Frage 1:} Können Sie sich bitte kurz vorstellen und Ihre Abteilung und Rolle im Sicherheitsmanagement erläutern? \\[0.5em]
+Ich bin Carla Marcus-Schulz und arbeite seit fünf Jahren in der Abteilung Strategie und Unternehmensentwicklung, Gruppe Sicherheit. Wir kümmern uns dort um die physische Sicherheit im Unternehmen sowie um Cybersecurity und IT-Security. Meine Aufgabe ist es, bei neuen Anwendungen eine Schutzbedarfsfeststellung durchzuführen und Sicherheitsrisiken zu bewerten. Dabei kläre ich: Wie wollen wir die Anwendung nutzen? Brauchen wir dafür besondere Sicherheitsvorkehrungen oder reichen unsere Standardschutzmaßnahmen aus?
+
+\subsection*{Bewertung von Software-Produkten mit KI-Funktionalitäten}
+
+\textbf{Frage 2:} Nach welchen Kriterien bewerten Sie generell Software-Produkte, die KI-Funktionen enthalten? \\[0.5em]
+Zu dem Zeitpunkt, als bei uns die Adobe Creative Cloud anstand, hatten wir noch keine spezifischen Kriterien für KI-Funktionen festgelegt. Wir haben zunächst unsere üblichen Schutzziele herangezogen: Vertraulichkeit, Verfügbarkeit und Integrität. Das ist unser Standardrahmen bei Schutzbedarfsfeststellungen. Weil mir das aber zu allgemein erschien, haben wir anschließend in einem Workshop genau geklärt, was konkret bewertet werden soll und in welchem Umfang – insbesondere auch für die Adobe Creative Cloud. 
+
+Schutzbedarfsfeststellungen dienen, wie es der Name sagt, der Feststellung, welchen Schutz braucht diese Anwendung, diese IT-Anwendung. Hier schauen wir maßgeblich auf drei Schutzziele: Vertraulichkeit, Verfügbarkeit und Integritätsschutz. Authentizität spielt auch noch eine Rolle. Das heißt, man schaut, was passiert im Unternehmen, was sind die Konsequenzen, wenn eines dieser Schutzziele verletzt wird. Das heißt, dass die Vertraulichkeit zum Beispiel durch Datendiebstahl verletzt wird oder wenn die Verfügbarkeit aufgrund eines Hacking-Angriffs oder so nicht gewährleistet ist oder wenn die Integrität nicht gewährleistet ist.
+
+\textbf{Frage 3:} Welche Rolle spielen hierbei Datenschutz, IT-Sicherheit und Compliance-Anforderungen? \\[0.5em]
+Datenschutz ist für uns Teil der Vertraulichkeits- und Integritätsthematik. Ich arbeite eng mit unseren Datenschützern zusammen: Wir fragen zum Beispiel ab, ob personenbezogene Daten verarbeitet werden, und bei Bedarf leiten wir eine Datenschutz-Folgenabschätzung ein. Die IT-Security ist ein weiterer wichtiger Partner: Alle Sicherheitsanforderungen werden gemeinsam mit den IT-Security-Experten ermittelt. Compliance-Anforderungen kläre ich direkt mit den Fachbereichen ab – etwa ob es vertragliche oder gesetzliche Vorgaben (zum Beispiel im Bereich Kritische Infrastruktur) für die Anwendung gibt. Ich moderiere dabei den gesamten Abstimmungsprozess und sorge dafür, dass all diese Aspekte systematisch berücksichtigt werden.
+
+\textbf{Frage 4:} Gibt es spezielle Prüfverfahren oder Checklisten, die Sie im Unternehmen einsetzen? \\[0.5em]
+Ja, wir haben dafür ein festes Prüfverfahren. Die Schutzbedarfsfeststellung folgt einem standardisierten Format, das in unserem IT-Laufzettel bzw. in einer zentralen Checkliste verankert ist. Dieses bewährte Formular sorgt dafür, dass wir alle relevanten Punkte systematisch durchgehen.
+
+\subsection*{Erfahrungen mit Adobe Creative Cloud}
+
+\textbf{Frage 5:} Können Sie kurz beschreiben, welche Vorgehensweisen sich in Ihrer Praxis beim Umgang mit KI-Funktionen oder allgemein bei sicherheitskritischen Software-Einführungen bewährt haben? \\[0.5em]
+Bei der Adobe Creative Cloud ist es sehr komplex gewesen: Zuerst haben wir in einem ausführlichen Gespräch geklärt, wie wir die Komplexität reduzieren und was genau wir bewerten wollen. Wir haben entschieden, das gesamte Produkt zu betrachten und nach der Schutzbedarfsfeststellung im Anforderungsmanagement weiter zu diskutieren. Dafür haben wir die Fachabteilungen aufgeteilt und ermittelt, wofür sie die Adobe-Tools jeweils einsetzen. Der weitere Prozess ist aktuell noch im Gange. Die beteiligten Teams haben ihre Antworten gesammelt, und es war geplant, dass wir die Ergebnisse in einem internen Workshop besprechen. Sobald die Kollegen die Daten aufbereitet haben, wird unser Projektleiter Pascal die nächsten Schritte vorstellen. Der Vorgang läuft also weiter über das Anforderungsmanagement – eine abschließende Entscheidung liegt derzeit noch nicht vor.
+
+\textbf{Frage 6:} Können Sie kurz beschreiben, welche Vorgehensweisen sich in Ihrer Praxis beim Umgang mit KI-Funktionen oder allgemein bei sicherheitskritischen Software-Einführungen bewährt haben? \\[0.5em]
+Grundsätzlich folgen wir einem bewährten Ablauf: Zunächst erfasst die IT alle fachlichen Anforderungen und leitet daraus einen Schutzbedarf für die Anwendung ab. Anschließend setzen wir uns mit IT-Security und Datenschutz zusammen, um gemeinsam die konkreten Sicherheitsanforderungen festzulegen. Ich selbst fungiere als Moderatorin dieses Prozesses und sorge dafür, dass alle Beteiligten ins Boot geholt werden. Im Ergebnis stellen wir derzeit unsere Methodik auf den Prüfstand: Wir überlegen auch, zusätzliche Kriterien einzubauen und gezielt KI-spezifische Sicherheitsmaßnahmen zu definieren, um mit der neuen Technologie angemessen umzugehen.
+
+\textbf{Frage 7:} Welche besonderen Herausforderungen gab es dabei, z. B. in Bezug auf Datentransparenz oder die Verarbeitung sensibler Daten? \\[0.5em]
+Eine der größten Herausforderungen war, dass Adobe Creative Cloud eines der ersten größeren Projekte war, bei dem Cloud-Services und KI-Funktionalitäten gemeinsam genutzt werden. Zwar haben wir unsere Bewertungsverfahren für Cloud-Anwendungen bereits angepasst, doch konkrete Vorgaben für KI gab es bislang nicht. Wir mussten also erst analysieren, welche spezifischen Risiken mit den KI-Funktionen einhergehen. Konkrete Vorgaben fehlten zu Beginn, darum haben wir Methoden wie den MITRE ATLAS genutzt, um mögliche Angriffsszenarien zu identifizieren und daraus Schutzmaßnahmen abzuleiten.
+
+\textbf{Frage 8:} Welche Faktoren waren letztlich entscheidend, um eine Lösung oder eine Entscheidung zu finden? \\[0.5em]
+Ich treffe keine Entscheidung, aber die Schutzbedarfsfeststellung ist ein Teil, ein Baustein zu dieser Lösungsfindung. Es macht deutlich, wie abhängig wir von der Anwendung sind und welche Folgen ein Ausfall oder Sicherheitsvorfall für das Unternehmen hätte. Die Software selbst ist nicht per se gefährlich – wichtig sind die Risiken im Schadensfall, beispielsweise Datenverlust oder Betriebsunterbrechung. Wir fragen uns, welche Auswirkungen ein Vorfall auf das Gesamtunternehmen hätte, und diese Einschätzung ist zentral für unsere Entscheidung. Mit diesem Blick auf die Konsequenzen können wir eine fundierte Lösung finden.
+
+\subsection*{Spezielle Empfehlungen für den Einsatz von KI-Funktionen}
+
+\textbf{Frage 9:} Welche Maßnahmen sind aus Sicht des Sicherheitsmanagements entscheidend, um KI-Funktionen in Cloud-Diensten sicher und verantwortungsvoll einzusetzen? \\[0.5em]
+Aus meiner Sicht braucht es einen ganzheitlichen Ansatz: Zuerst muss genau analysiert werden, welche Daten in der Cloud verarbeitet werden und wie sensibel sie sind. Handelt es sich um ein rein KI-basiertes Tool oder um einen Teil einer größeren Lösung? Darauf aufbauend prüfen wir den gesamten Lebenszyklus – von der Beschaffung über die Implementierung bis zum Betrieb. Dabei gilt es, alle Ebenen des Unternehmens einzubeziehen und abteilungsübergreifend zusammenarbeiten. Wichtig ist außerdem, mögliche Ausstiegsszenarien zu planen: Wir überlegen, wie wir unsere Daten oder Modelle zurückholen, falls ein Dienst eingestellt wird oder der Anbieter wechselt.
+
+Bei den Wasserbetrieben haben wir daher ein Strategieprojekt („Erfolgssprint“) gestartet, das im Oktober beginnt und eine unternehmensweite KI-Strategie erarbeiten soll. In diesem Rahmen arbeiten Kollegen aus IT, Datenschutz, Sicherheit und Strategie an Leitlinien für KI. So wollen wir sicherstellen, dass KI-Funktionen in der Cloud mit abgestimmten Prozessen, klarer Verantwortung und den nötigen Schutzmaßnahmen eingesetzt werden.
+
+\textbf{Frage 10:} Welche Rolle spielen dabei interne Regelwerke wie Governance-Modelle oder Freigabeprozesse? \\[0.5em]
+Governance-Modelle und Freigabeprozesse sind sehr wichtig. Damit KI-Funktionen kontrolliert und vertrauenswürdig eingesetzt werden, braucht es klare Zuständigkeiten für Datenschutz, IT-Sicherheit und ethische Fragen sowie transparente Freigabeprozesse. Das Unternehmen verfügt bereits über etablierte Prozesse und Genehmigungsverfahren, und diese prüfen wir nun auf ihre Tauglichkeit für KI-Anwendungen. Konkret schauen wir, ob die bestehenden Regelwerke – die wir etwa schon für Cloud-Anwendungen angepasst haben – ausreichen oder ob wir sie erweitern müssen. Dieser Abgleich findet aktuell sowohl auf strategischer Ebene als auch operativ statt. Kurz gesagt: Wir passen unsere internen Richtlinien an die Besonderheiten von KI an, damit alle Freigaben und Kontrollmechanismen weiterhin greifen.
+
+\textbf{Frage 11:} Inwiefern ist die Sensibilisierung und Schulung der Mitarbeitenden ein zentraler Erfolgsfaktor? \\[0.5em]
+Die Schulung und Sensibilisierung der Mitarbeitenden ist aus Sicht des Sicherheitsmanagements absolut zentral. Wir müssen alle Beschäftigten darin schulen, wie sie verantwortungsvoll mit KI-Tools umgehen können – etwa dass sie nicht versehentlich oder absichtlich interne Unternehmensdaten in externe Dienste übertragen. Denn gerade bei KI-Diensten gibt es viele Grauzonen: Die Mitarbeiter müssen genau wissen, was erlaubt ist und was nicht. Bei den Wasserbetrieben ist beispielsweise geplant, durch eine Dienstvereinbarung klare Rahmenbedingungen zu schaffen und in Workshops den Kollegen Handlungssicherheit zu geben. Insgesamt steht bei uns die Entwicklung der KI-Kompetenz ganz oben auf der Agenda.
+
+\textbf{Frage 12:} Wie lässt sich aus Ihrer Sicht ein wirksames Risikomanagement speziell für KI-Anwendungen gestalten? \\[0.5em]
+Ein effektives Risikomanagement für KI basiert auf einem integrativen Ansatz: Wir kombinieren bewährte Methoden mit KI-spezifischen Analysen. Dabei nutzen wir zum Beispiel bekannte Frameworks (wie den MITRE ATLAS) und berücksichtigen gesetzliche Vorgaben (z. B. den EU AI Act). Außerdem klären wir früh, wer im Unternehmen die Gesamtverantwortung für KI trägt („wer den Hut aufhat“) und prüfen, welche bestehenden Prozesse ergänzt werden müssen. Kernstück ist eine laufende Risikoanalyse, bei der Schutzbedarfsfeststellungen, Datenschutzfolgenabschätzungen und diese erweiterten KI-Frameworks zusammengeführt werden. So werden neue Risiken früh sichtbar und wir können gezielt Gegenmaßnahmen ableiten. Kurz gesagt: Risikomanagement für KI erfordert einen Prozess, der technische, organisatorische und rechtliche Aspekte integriert und kontinuierlich anpasst.
+
+\subsection*{Allgemeine Unternehmensperspektive}
+
+\textbf{Frage 13:} Was sollten Unternehmen Ihrer Erfahrung nach unbedingt beachten, wenn sie KI-basierte Softwareprodukte einführen oder erweitern? \\[0.5em]
+Meiner Erfahrung nach müssen Unternehmen von Anfang an klare Leitplanken setzen. Dazu gehört eine umfassende KI-Strategie – wer verantwortet, was und welche Prozesse greifen, und welche regulatorischen Vorgaben (etwa DSGVO oder kritische Infrastrukturgesetze) sind relevant. Hilfreich ist, ein interdisziplinäres Team aus IT, Sicherheit, Datenschutz und Fachbereichen zu bilden, das gemeinsam KI-Richtlinien erarbeitet. Wir haben zum Beispiel ergebnisoffene Workshops gemacht und uns mit Best-Practice-Leitfäden (MITRE ATLAS, EU AI Act, Bitkom-Empfehlungen) auseinandergesetzt, um Risiken zu analysieren. Wichtig ist, alle Entscheidungen zu dokumentieren und als Teil des Governance- und Risikomanagements zu verankern, damit KI-Projekte von Anfang an sicher und kontrolliert ablaufen.
+
+\textbf{Frage 14:} Was würden Sie – basierend auf Ihren Erfahrungen – speziell den Berliner Wasserbetrieben empfehlen, um in Zukunft mit solchen Fällen strukturiert umzugehen? \\[0.5em]
+Ich würde empfehlen, die anstehenden Maßnahmen im Rahmen des KI-Strategieprojekts strukturiert anzugehen. Binden Sie alle relevanten Bereiche (IT, Sicherheit, Datenschutz, Fachbereich) in ein gemeinsames Projekt ein – das ist ja mit dem geplanten Sprint schon der richtige Weg. Klären Sie dabei klar, wer die Gesamtverantwortung trägt, und passen Sie interne Regelungen an (zum Beispiel durch eine Dienstvereinbarung), damit die Mitarbeitenden wissen, was sie dürfen und was nicht. Schulen Sie Ihr Personal gezielt im Umgang mit KI-Systemen – das ist essenziell. Dadurch schaffen Sie die nötige Transparenz und Sicherheit:  Jeder kennt die Grenzen und kann innerhalb dieses Rahmens sicher agieren. Insgesamt geht es darum, klare Leitlinien und Zuständigkeiten zu definieren und die Belegschaft entsprechend zu schulen. Versuchen Sie kontinuierlich, neue Methoden weiterzuentwickeln und stärker KI-spezifisch zu erweitern, damit die Bewertung am Ende noch gezielter und hilfreicher erfolgen kann.
+
+% Anhang 4
+\newpage
+\phantomsection
+\addcontentsline{toc}{subsection}{Anhang 4: Schutzbedarfs-Steckbrief (Adobe Creative Cloud und KI)}
+\label{sec:Anhang4}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            {\Large\bfseries Anhang 4: Schutzbedarfs-Steckbrief (Adobe Creative Cloud und KI)}\\[1em]
+            \includegraphics[width=\textheight]{BILDER-PTB2/anhang4.1.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/anhang4.2.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/Anhang4.3.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+\vspace*{\fill}
+\begin{center}
+    \begin{adjustbox}{rotate=90, center, valign=b}
+        \begin{minipage}{0.95\textheight}
+            \centering
+            \includegraphics[width=\textheight]{BILDER-PTB2/anhang4.4.png}
+        \end{minipage}
+    \end{adjustbox}
+\end{center}
+\vspace*{\fill}
+
+% === Ehrenwörtliche Erklärung ===
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Ehrenwörtliche Erklärung}
+\section*{Ehrenwörtliche Erklärung}
+„Ich erkläre ehrenwörtlich:
+
+\begin{itemize}
+    \raggedright
+    \item \normalsize dass ich meinen Praxistransferbericht ohne fremde Hilfe erstellt habe,
+    \item \normalsize dass ich wörtliche Zitate aus der Literatur – etwa aus Büchern, wissenschaftlichen Artikeln oder offiziellen Quellen – entnommen und entsprechend gekennzeichnet habe,
+    \item \normalsize dass ich Künstliche Intelligenz zur Formulierung einiger Sätze und ebenfalls zur Korrektur von grammatikalischen Fehlern verwendet habe.“
+\end{itemize}
+„Alle Quellen, die aus dem Internet oder aus anderen digitalen Medien stammen, die für den Praxistransferbericht verwendet wurden, sind der Arbeit beigefügt.“
+
+„Ich bin mir bewusst, dass eine falsche Erklärung rechtliche Konsequenzen nach sich zieht“.\\
+
+% --- Tabelle mit Unterschriften ---
+
+\begin{tabular}{@{}p{8cm}@{}}
+  \normalsize{Berlin, den 26. September 2025} \\[0.5cm]
+  \smash{\raisebox{-0.60cm}[0pt][0pt]{%
+    \includegraphics[width=5.5cm]{BILDER-PTB2/unterschrift_nicole.png}}} \\
+  \rule{5.5cm}{0.4pt} \\[0.1cm]
+  \normalsize{(Unterschrift der Studentin)}
+\end{tabular}
+
+% === ENDE DOKUMENT ===
+\end{document}

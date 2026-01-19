@@ -1,0 +1,63 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Baiao_Nicole_Praxistransferbericht_2_BWB_HWRBerlin_2025.aux
+The style file: hwrbib.bst
+Database file #1: quellen-ptb2.bib
+Warning--entry type for "S_BWB" isn't style-file defined
+--line 1 of file quellen-ptb2.bib
+Warning--entry type for "S_AdobeAI" isn't style-file defined
+--line 21 of file quellen-ptb2.bib
+Warning--entry type for "S_Ambient" isn't style-file defined
+--line 35 of file quellen-ptb2.bib
+Warning--entry type for "papershift2022" isn't style-file defined
+--line 42 of file quellen-ptb2.bib
+Warning--entry type for "pureconsultant2023" isn't style-file defined
+--line 49 of file quellen-ptb2.bib
+Warning--entry type for "S_PMTools" isn't style-file defined
+--line 159 of file quellen-ptb2.bib
+Warning--entry type for "S_TOPdeskChangeManagement" isn't style-file defined
+--line 165 of file quellen-ptb2.bib
+Warning--entry type for "S_Cegos2025" isn't style-file defined
+--line 177 of file quellen-ptb2.bib
+You've used 14 entries,
+            2042 wiz_defined-function locations,
+            567 strings with 6647 characters,
+and the built_in function-call counts, 3844 in all, are:
+= -- 390
+> -- 120
+< -- 12
++ -- 37
+- -- 36
+* -- 236
+:= -- 763
+add.period$ -- 46
+call.type$ -- 14
+change.case$ -- 79
+chr.to.int$ -- 13
+cite$ -- 14
+duplicate$ -- 161
+empty$ -- 252
+format.name$ -- 62
+if$ -- 714
+int.to.chr$ -- 2
+int.to.str$ -- 0
+missing$ -- 6
+newline$ -- 77
+num.names$ -- 42
+pop$ -- 68
+preamble$ -- 1
+purify$ -- 86
+quote$ -- 0
+skip$ -- 119
+stack$ -- 0
+substring$ -- 168
+swap$ -- 11
+text.length$ -- 12
+text.prefix$ -- 12
+top$ -- 0
+type$ -- 78
+warning$ -- 0
+while$ -- 30
+width$ -- 0
+write$ -- 183
+(There were 8 warnings)

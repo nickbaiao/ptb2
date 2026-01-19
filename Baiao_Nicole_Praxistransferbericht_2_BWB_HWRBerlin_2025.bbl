@@ -1,0 +1,77 @@
+\begin{thebibliography}{}
+
+\bibitem[{Ado}25]{S_AdobeAI}
+{Adobe} (2025).
+\newblock {\em Generative AI Approach – Adobe Firefly}.
+\newblock \url{https://www.adobe.com/de/ai/overview/firefly/gen-ai-approach.html} (Zugriff am 16.09.2025).
+
+\bibitem[{Amb}25]{S_Ambient}
+{Ambient Digital} (2025).
+\newblock {\em Künstliche Intelligenz: Chancen und Risiken}.
+\newblock \url{https://ambient.digital/wissen/blog/kuenstliche-intelligenz-chancen-risiken/} (Zugriff am 23.09.2025).
+
+\bibitem[{Ber}25]{S_BWB}
+{Berliner Wasserbetriebe} (2025).
+\newblock {\em Arbeiten bei den Berliner Wasserbetrieben}.
+\newblock \url{https://www.bwb.de/de/arbeitgeber.php} (Zugriff am 22.09.2025).
+
+\bibitem[{BSI}24a]{BSI_2024}
+{BSI - Bundesamt für Sicherheit in der Informationstechnik} (2024a).
+\newblock Cloud-dienste sicher nutzen.
+\newblock Technical report, BSI.
+\newblock \url{https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Brosch_A6_Cloud_Computing.pdf?__blob=publicationFile&v=9} (Zugriff am 20.09.2025).
+
+\bibitem[{BSI}24b]{S_BSI_KI}
+{BSI – Bundesamt für Sicherheit in der Informationstechnik} (2024b).
+\newblock Generative ki-modelle: Potenziale und herausforderungen.
+\newblock Technical report, BSI.
+\newblock \url{https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.pdf?__blob=publicationFile&v=7} (Zugriff am 23.09.2025).
+
+\bibitem[{Ceg}25]{S_Cegos2025}
+{Cegos Integrata} (2025).
+\newblock {\em KI-Governance: Leitfaden für verantwortungsvollen Einsatz künstlicher Intelligenz}.
+\newblock \url{https://www.cegos-integrata.de/blog/it-blog/ki/ki-governance-leitfaden-fur-verantwortungsvollen-einsatz-kunstlicher-intelligenz} (Zugriff am 18.09.2025).
+
+\bibitem[Con23]{pureconsultant2023}
+Consultant, P. (2023).
+\newblock {\em Softwareeinführung: Definition, Vorgehen \& Tipps}.
+\newblock \url{https://www.pureconsultant.de/de/softwareentwicklung/softwareeinfuehrung.} (Zugriff am 23.09.2025).
+
+\bibitem[{ENI}20]{S_ENISA_AI}
+{ENISA – European Union Agency for Cybersecurity} (2020).
+\newblock Artificial intelligence cybersecurity challenges.
+\newblock Technical report, ENISA.
+\newblock \url{https://www.enisa.europa.eu/sites/default/files/publications/ENISA%20Report%20-%20Artificial%20Intelligence%20Cybersecurity%20Challenges.pdf} (Zugriff am 22.09.2025).
+
+\bibitem[Fab23]{S_Fabarius2023}
+Fabarius, W. (2023).
+\newblock {\em ChatGPT in der Unternehmenspraxis: Anwendungsbeispiele für Risikomanagement, Controlling und Compliance}.
+\newblock Erich Schmidt Verlag.
+
+\bibitem[Pap22]{papershift2022}
+Papershift (2022).
+\newblock {\em Software-Einführung erfolgreich meistern: 12 Tipps im Überblick}.
+\newblock \url{https://www.papershift.com/blog/software-einfuehrung.} (Zugriff am 22.09.2025).
+
+\bibitem[{PM-}25]{S_PMTools}
+{PM-Tools} (2025).
+\newblock {\em Anforderungsmanagement-Tool und Requirements-Engineering-Tool im Projekt}.
+\newblock \url{https://pm-tools.info/faq/anforderungsmanagement-tool} (Zugriff am 23.09.2025).
+
+\bibitem[PR15]{S_PohlRupp}
+Pohl, K. and Rupp, C. (2015).
+\newblock {\em Basiswissen Requirements Engineering}.
+\newblock 3 Edition.
+\newblock dpunkt.verlag, Heidelberg.
+
+\bibitem[SZ08]{S_ITIL}
+Stych, C. and Zeppenfeld, K. (2008).
+\newblock {\em Informatik im Fokus: ITIL}.
+\newblock Springer, Berlin, Heidelberg.
+
+\bibitem[{TOP}25]{S_TOPdeskChangeManagement}
+{TOPdesk} (2025).
+\newblock {\em What is IT-Changemanagement?}
+\newblock \url{https://www.topdesk.com/en/glossary/what-is-it-change-management/} (Zugriff am 18.09.2025).
+
+\end{thebibliography}

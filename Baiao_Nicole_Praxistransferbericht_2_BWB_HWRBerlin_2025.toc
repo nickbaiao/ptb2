@@ -1,0 +1,27 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{Abkürzungsverzeichnis}{II}{section*.1}%
+\contentsline {section}{\numberline {1}Einleitung}{1}{section.1}%
+\contentsline {section}{\numberline {2}Theoretischer Rahmen}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Software-Einführung und -Erweiterung}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Cloud und Künstliche Intelligenz im Unternehmen}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}ITIL-Best Practices}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Rolle des Requirements Engineering}{4}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}IT Change Management im ITSM}{5}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Prozessablauf in der Praxis}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Bedarfsaufnahme}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Abstimmungen}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Bewertung}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Vorläufiges Ergebnis}{8}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Spezielle Empfehlungen für KI-Funktionen}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Datenschutz und Sicherheitsmaßnahmen}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Risikomanagement und Governance}{9}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Fazit}{10}{section.5}%
+\contentsline {section}{Glossar}{11}{section*.2}%
+\contentsline {section}{Literaturverzeichnis}{13}{section*.3}%
+\contentsline {section}{Anhangsverzeichnis}{15}{section*.4}%
+\contentsline {subsection}{Anhang 1: Excel-Tabelle (Adobe-Softwareübersicht)}{16}{section*.5}%
+\contentsline {subsection}{Anhang 2: Interviewprotokoll}{21}{section*.6}%
+\contentsline {subsection}{Anhang 3: Interviewprotokoll}{28}{section*.7}%
+\contentsline {subsection}{Anhang 4: Schutzbedarfs-Steckbrief (Adobe Creative Cloud und KI)}{34}{section*.8}%
+\contentsline {section}{Ehrenwörtliche Erklärung}{38}{section*.9}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
